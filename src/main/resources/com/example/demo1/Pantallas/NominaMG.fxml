@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="650.0" prefWidth="900.0" style="-fx-background-color: #F0F4F8;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo1.Controllers.CONTROLLER_NominaMG">
+
+    <VBox spacing="16.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0">
+
+        <!-- Header azul -->
+        <HBox alignment="CENTER_LEFT" style="-fx-background-color: #004AAD; -fx-background-radius: 8;" spacing="10.0">
+            <padding><Insets bottom="14.0" left="20.0" right="20.0" top="14.0" /></padding>
+            <Label style="-fx-text-fill: white; -fx-font-size: 20;" text="DOMINO'S PIZZA">
+                <font><Font name="System Bold" size="20.0" /></font>
+            </Label>
+            <Label style="-fx-text-fill: #A8C8F0; -fx-font-size: 14;" text="|  Gestion de Nomina" />
+        </HBox>
+
+        <!-- Cuerpo: dos columnas -->
+        <HBox spacing="16.0" VBox.vgrow="ALWAYS">
+
+            <!-- Columna izquierda: formulario -->
+            <VBox spacing="16.0" minWidth="320.0" maxWidth="380.0">
+
+                <!-- Card: Fecha y periodo -->
+                <VBox style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 6, 0, 0, 2);">
+                    <padding><Insets bottom="14.0" left="16.0" right="16.0" top="14.0" /></padding>
+                    <GridPane hgap="12.0" vgap="6.0">
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #333;" text="Fecha nomina:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <DatePicker fx:id="fechaNomina" prefWidth="160.0" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #333;" text="Periodo:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <ComboBox fx:id="cmbPeriodo" prefWidth="160.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #333;" text="Mes:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="cmbMes" prefWidth="160.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                     <columnConstraints>
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                    </GridPane>
+                </VBox>
+
+                <!-- Card: Buscar empleado -->
+                <VBox spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 6, 0, 0, 2);" VBox.vgrow="NEVER">
+                    <padding><Insets bottom="14.0" left="16.0" right="16.0" top="14.0" /></padding>
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: #004AAD; -fx-font-size: 13;" text="Buscar empleado" />
+                    <HBox spacing="8.0">
+                        <TextField fx:id="txtBuscar" HBox.hgrow="ALWAYS" promptText="Nombre del empleado" />
+                        <Button onAction="#fnBuscar" prefWidth="80.0" style="-fx-background-color: #004AAD; -fx-text-fill: white; -fx-background-radius: 5;" text="Buscar" />
+                    </HBox>
+
+                    <GridPane hgap="12.0" style="-fx-border-color: #E0E6ED; -fx-border-radius: 6; -fx-padding: 10; -fx-background-color: #F8FAFC; -fx-background-radius: 6;" vgap="5.0">
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <Label fx:id="lblNombre" style="-fx-text-fill: #222;" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Telefono:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <Label fx:id="lblTelefono" style="-fx-text-fill: #222;" text="-" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Horario:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <Label fx:id="lblHorario" style="-fx-text-fill: #222;" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Salario:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <Label fx:id="lblSalario" style="-fx-text-fill: #222;" text="-" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                     <columnConstraints>
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                        <ColumnConstraints />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                    </GridPane>
+
+                    <HBox spacing="8.0">
+                        <Button onAction="#fnAgregar" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" style="-fx-background-color: #004AAD; -fx-text-fill: white; -fx-background-radius: 5;" text="Agregar" />
+                        <Button onAction="#fnCargarTodos" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" style="-fx-background-color: #5A8DCC; -fx-text-fill: white; -fx-background-radius: 5;" text="Cargar todos" />
+                        <Button onAction="#fnEliminar" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" style="-fx-background-color: #BE1E1E; -fx-text-fill: white; -fx-background-radius: 5;" text="Eliminar" />
+                    </HBox>
+
+                    <HBox spacing="8.0" alignment="CENTER_LEFT">
+                        <Label style="-fx-font-weight: bold; -fx-text-fill: #555;" text="Descripcion:" />
+                        <TextField fx:id="txtDescripcion" HBox.hgrow="ALWAYS" promptText="Ej: Nomina quincenal" />
+                    </HBox>
+                </VBox>
+
+                <!-- Botones Guardar / Limpiar -->
+                <HBox spacing="12.0">
+                    <Button onAction="#fnGuardar" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" style="-fx-background-color: #004AAD; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold;" text="Guardar" />
+                    <Button onAction="#fnLimpiar" maxWidth="1.7976931348623157E308" HBox.hgrow="ALWAYS" style="-fx-background-color: #6B7B8D; -fx-text-fill: white; -fx-background-radius: 5;" text="Limpiar" />
+                </HBox>
+
+            </VBox>
+
+            <!-- Columna derecha: tabla empleados -->
+            <VBox spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 6, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                <padding><Insets bottom="14.0" left="16.0" right="16.0" top="14.0" /></padding>
+                <Label style="-fx-font-weight: bold; -fx-text-fill: #004AAD; -fx-font-size: 14;" text="Empleados a pagar" />
+                <TableView fx:id="tablaEmpleados" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colIdEmpleado" prefWidth="70.0" text="ID" />
+                        <TableColumn fx:id="colNombre" prefWidth="200.0" text="Nombre" />
+                        <TableColumn fx:id="colSalario" prefWidth="100.0" text="Sueldo" />
+                        <TableColumn fx:id="colDescripcion" prefWidth="150.0" text="Descripcion" />
+                    </columns>
+                </TableView>
+                <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                    <Label style="-fx-font-weight: bold; -fx-text-fill: #004AAD; -fx-font-size: 15;" text="Total sueldo:" />
+                    <Label fx:id="lblTotalSueldo" style="-fx-font-weight: bold; -fx-text-fill: #BE1E1E; -fx-font-size: 15;" />
+                </HBox>
+            </VBox>
+
+        </HBox>
+
+    </VBox>
+</AnchorPane>
